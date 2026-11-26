@@ -49,6 +49,10 @@ void setSize(uint8_t n) {
   }
   gfx->setFont(chica ? CJK_FONT_ZH_S : CJK_FONT_ZH);
   gFontAscent = chica ? gAsc12 : gAsc16;
+  // Las mayusculas cirilicas de estas fuentes miden 2 px mas (a 16 px: 13 contra 11 de la A latina):
+  // ancladas con el ascenso de la A subian y se pegaban al borde de cada cuadro. Solo en ruso y
+  // solo para texto (hasta tamano 5): las cifras grandes del reloj siguen con el ascenso latino.
+  if (gLang == LANG_RU && n <= 5) gFontAscent = chica ? gAsc12c : gAsc16c;
   // gTextSize guarda la escala REALMENTE aplicada: setCur() multiplica el
   // ascenso por ella y tiene que cuadrar con lo que se pinta
   gTextSize = escala;
@@ -84,6 +88,13 @@ void applyLangFont() {
   gfx->setFont(CJK_FONT_ZH);
   gfx->getTextBounds("A", 0, 0, &x1, &y1, &w, &h);
   gAsc16 = -y1;
+  // la "А" cirilica (U+0410) en UTF-8; tiene la altura de todas las mayusculas rusas
+  gfx->setFont(CJK_FONT_ZH_S);
+  gfx->getTextBounds("\xD0\x90", 0, 0, &x1, &y1, &w, &h);
+  gAsc12c = -y1;
+  gfx->setFont(CJK_FONT_ZH);
+  gfx->getTextBounds("\xD0\x90", 0, 0, &x1, &y1, &w, &h);
+  gAsc16c = -y1;
   setSize(gReqSize);           // vuelve a la fuente y escala del tamano activo
 }
 
@@ -107,6 +118,15 @@ uint16_t textW(const char *s, uint8_t size) {
   gfx->getTextBounds(s, 0, 0, &x1, &y1, &w, &h);
   setSize(antes);
   return w;
+}
+
+// El mayor tamano (hasta `size`, minimo 1) con el que `s` cabe en maxW px. Solo actua con fuente
+// U8g2 (chino y ruso): con la 5x7 devuelve `size` tal cual. El ruso es bastante mas ancho que el
+// ingles y las etiquetas de los botones estan medidas para este.
+uint8_t fitSize(const char *s, uint8_t size, int maxW) {
+  if (!gCjkFont) return size;
+  while (size > 1 && textW(s, size) > maxW) size--;
+  return size;
 }
 
 // x del cursor para dejar el texto centrado en CX

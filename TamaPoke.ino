@@ -379,6 +379,7 @@ int gFontAscent = 0;  // px del borde superior a la linea base, 0 = fuente clasi
 #define CJK_FONT_ZH u8g2_font_tp_zh16
 #define CJK_FONT_ZH_S u8g2_font_tp_zh12
 int gAsc16 = 0, gAsc12 = 0;  // ascenso medido de cada fuente china
+int gAsc16c = 0, gAsc12c = 0;  // idem, medido con una mayuscula cirilica (el ruso: son mas altas que la A latina)
 uint8_t gReqSize = 1;        // ultimo tamano pedido (textW lo restaura)
 bool screenKeyValid = false;  // (el renderer del host lo invalida entre escenas)
 uint32_t lastScreenKey = 0;

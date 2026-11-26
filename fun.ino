@@ -230,8 +230,9 @@ static void funButton(int y, const char *label, uint16_t fill) {
   gfx->fillRoundRect(CX - 100, y, 200, 46, 14, fill);
   gfx->drawRoundRect(CX - 100, y, 200, 46, 14, UI_INK);
   gfx->setTextColor(UI_WHITE);
-  setSize(2);
-  setCur(CX - textW(label, 2) / 2, y + 15);
+  uint8_t fs = fitSize(label, 2, 188);
+  setSize(fs);
+  setCur(CX - textW(label, fs) / 2, y + 23 - 7 * fs / 2 - 1);  // (con fs = 2 sigue siendo y + 15)
   printT(label);
 }
 static bool inButton(int16_t x, int16_t y, int by) { return y >= by && y <= by + 46 && abs(x - CX) <= 100; }

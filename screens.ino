@@ -91,6 +91,7 @@ static void setButton(int x, int y, const char *l, bool on, bool apagado, int ts
   gfx->fillRoundRect(x, y, SET_BTN_W, SET_BTN_H, 14, apagado ? UI_TRACK : on ? UI_BAR_OK : UI_WHITE);
   gfx->drawRoundRect(x, y, SET_BTN_W, SET_BTN_H, 14, UI_INK);
   gfx->setTextColor(on ? UI_BG_DAY : apagado ? UI_HINT : UI_INK);
+  ts = fitSize(l, ts, SET_BTN_W - 12);  // una etiqueta mas ancha que el boton baja de tamano
   setSize(ts);
   int alto = 7 * ts + (sub ? 18 : 0), y0 = y + (SET_BTN_H - alto) / 2;
   setCur(x + (SET_BTN_W - textW(l, ts)) / 2, y0);
@@ -171,7 +172,7 @@ void renderClock() {
   for (const char *l : grandes)
     if (textW(l, 3) > SET_BTN_W - 16) ts = 2;
   for (StrId id : bl)
-    if (textW(T(id), 3) > STATS_BTN_W - 14) ts = 2;
+    if (!LANG_IS_CJK(gLang) && textW(T(id), 3) > STATS_BTN_W - 14) ts = 2;  // (en U8g2 cada uno se ajusta solo, abajo)
   static const StrId VOL_TXT[VOL_LEVELS] = { S_VOL_HIGH, S_VOL_MED, S_VOL_LOW };  // debajo, el volumen
   setButton(SET_BTN_X0, SET_BTN_Y0, snd, audioEnabled(), false, ts,
             audioEnabled() ? T(VOL_TXT[audioVolume() % VOL_LEVELS]) : nullptr);
@@ -187,8 +188,9 @@ void renderClock() {
     gfx->drawRoundRect(bx[i], STATS_BTN_Y, STATS_BTN_W, STATS_BTN_H, 14, UI_INK);
     gfx->setTextColor(i == 1 && !puedeSync ? UI_HINT : UI_INK);
     const char *l = T(bl[i]);
-    setSize(ts);
-    setCur(bx[i] + (STATS_BTN_W - textW(l, ts)) / 2, STATS_BTN_Y + (STATS_BTN_H - 7 * ts) / 2);
+    uint8_t bs = fitSize(l, ts, STATS_BTN_W - 12);  // cada uno al mayor tamano en que le cabe
+    setSize(bs);
+    setCur(bx[i] + (STATS_BTN_W - textW(l, bs)) / 2, STATS_BTN_Y + (STATS_BTN_H - 7 * bs) / 2);
     printT(l);
   }
   drawBrightnessBtn();
@@ -460,8 +462,9 @@ void drawMedalBadge(int x, int y, int i) {
   gfx->fillRoundRect(x, y, 100, 24, 6, got ? UI_BAR_OK : UI_TRACK);
   if (!got) gfx->drawRoundRect(x, y, 100, 24, 6, UI_TRACK);
   gfx->setTextColor(got ? UI_BG_DAY : 0x9492);
-  setSize(2);
-  setCur(x + (100 - textW(medalLabel(i), 2)) / 2, y + 5);
+  uint8_t ms = fitSize(medalLabel(i), 2, 94);
+  setSize(ms);
+  setCur(x + (100 - textW(medalLabel(i), ms)) / 2, y + 5 + (14 - 7 * ms) / 2);
   printT(medalLabel(i));
 }
 
