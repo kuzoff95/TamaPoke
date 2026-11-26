@@ -103,7 +103,7 @@ void renderHub() {
   setSize(3);
   setCur(centerX(T(S_HUB_TITLE), 3), 50);
   printT(T(S_HUB_TITLE));
-  char n[24];
+  char n[40];
   snprintf(n, sizeof(n), T(S_FARM_SUB_FMT), (unsigned)farmCount());
   hubRow(HUB_FARM, 0xB6F2, SPR_ICON_FARM, true, T(S_HUB_FARM), farmReady() ? n : T(S_NEED_SD));
   const char *why = sportsBlocked();

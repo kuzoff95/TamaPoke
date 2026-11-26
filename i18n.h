@@ -1,12 +1,15 @@
 #pragma once
 #include <Arduino.h>
 
-// Idiomas soportados: ingles y chino. El ingles usa la fuente 5x7 de Arduino_GFX
+// Idiomas soportados: ingles, chino y ruso. El ingles usa la fuente 5x7 de Arduino_GFX
 // (tabla CP437, un byte por caracter: la UI centra con strlen(t)*6, asi que nada
-// de UTF-8 ahi). El chino va en UTF-8 con una fuente U8g2.
-enum Lang : uint8_t { LANG_EN = 0, LANG_ZH, LANG_COUNT };
-// idiomas que necesitan una fuente U8g2 y texto UTF-8 en vez de la tabla CP437
-#define LANG_IS_CJK(l) ((l) == LANG_ZH)
+// de UTF-8 ahi). El chino y el ruso van en UTF-8 con una fuente U8g2 (zhfont.h).
+// El orden NO se cambia: la NVS guarda el numero ("lang2"); los nuevos van al final.
+enum Lang : uint8_t { LANG_EN = 0, LANG_ZH, LANG_RU, LANG_COUNT };
+// idiomas que necesitan una fuente U8g2 y texto UTF-8 en vez de la tabla CP437.
+// (El nombre se quedo de cuando solo estaba el chino: el ruso no es CJK, pero
+// comparte esa via: fuente U8g2, UTF-8 y medida con textW().)
+#define LANG_IS_CJK(l) ((l) == LANG_ZH || (l) == LANG_RU)
 // idioma por defecto (placa nueva o NVS borrada): ingles. El instalador web lo
 // usa gente de fuera; una placa que ya eligio idioma lo tiene en la NVS ("lang2").
 #define LANG_DEFAULT LANG_EN

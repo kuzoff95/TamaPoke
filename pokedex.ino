@@ -65,7 +65,7 @@ void renderGallery() {
       setSize(2);
       setCur(centerX(T((StrId)(S_TY_NORMAL + ty)), 2), 96);
       printT(T((StrId)(S_TY_NORMAL + ty)));
-      char l[64];
+      char l[96];
       snprintf(l, sizeof(l), T(S_BASE_FMT), d.bHp, d.bAtk, d.bDef, d.bSpe);
       gfx->setTextColor(UI_INK);
       setCur(centerX(l, 2), 316);

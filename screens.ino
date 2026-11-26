@@ -64,7 +64,7 @@ void openClock() { clockOpen = true; }
 #define TEMP_PILL_W 80
 #define TEMP_PILL_Y 155
 #define TEMP_PILL_H 28
-static const char *const LANG_CODES[LANG_COUNT] = { "EN", "ZH" };
+static const char *const LANG_CODES[LANG_COUNT] = { "EN", "ZH", "RU" };
 
 // Boton de brillo: un sol y tres barras, encendidas las del nivel de ahora.
 // Sin texto a proposito: cabe en poco sitio y se entiende en los dos idiomas.
@@ -405,8 +405,8 @@ void drawCelebration() {
   const char *l1 = nullptr, *l2 = nullptr;
   // 32 y no 20: "%u にちれんぞく！" ya pasa de 20 con una sola cifra, y snprintf
   // cortaba a mitad de un caracter de 3 bytes.
-  char buf[32];
-  char reg[40];
+  char buf[48];
+  char reg[64];
   char wk[64];
   static uint32_t weekUntil = 0;
   if (timeLeft(unlockUntil) && unlockShow < REGION_COUNT) {  // region nueva
@@ -561,7 +561,7 @@ void renderCardMedals(int first) {
   int got = 0;
   for (int i = 0; i < MED_COUNT; i++)
     if (pet.hasMedal(medalBit(i))) got++;
-  char head[24];
+  char head[40];
   snprintf(head, sizeof(head), T(S_MEDALS_FMT), got, MED_COUNT);
   gfx->setTextColor(UI_INK);
   setSize(3);
@@ -596,7 +596,7 @@ void renderCardProgress() {
   printT(T(S_PROGRESS));
 
   // nivel grande
-  char lv[10];
+  char lv[16];
   snprintf(lv, sizeof(lv), T(S_LVL_FMT), pet.level());
   setSize(5);
   setCur(centerX(lv, 5), 86);
@@ -624,7 +624,7 @@ void renderCardProgress() {
   gfx->setTextColor(UI_HINT);
   setCur(centerX(T(S_EVO_LABEL), 2), 230);
   printT(T(S_EVO_LABEL));
-  char evoBuf[32];
+  char evoBuf[64];
   const char *evo = "";
   uint16_t evoCol = UI_INK;
   uint8_t eb = pet.evoBlock();

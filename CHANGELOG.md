@@ -6,6 +6,29 @@ bottom of the clock/settings screen (swipe down) and `web/manifest.json`.
 Updating from the [web installer](https://socquique.github.io/TamaPoke/web/)
 **without** ticking "Erase device" keeps your Pokémon.
 
+## [Unreleased] - Russian
+
+### Added
+
+- **Russian UI** (`LANG_RU`, third language in the settings button, after EN and ZH).
+  All 537 strings and the three medal tables are translated (`i18n.cpp`). It uses the
+  same U8g2 + UTF-8 path as Chinese.
+- Cyrillic (А-я, Ё, ё) in the bitmap font. `tools/make_zh_font.py` now also reads the
+  `RU` row and re-spaces the Cyrillic glyphs, which the WenQuanYi fonts draw in full-width
+  cells (`zhfont.h` regenerated; +2 KB).
+- `.github/workflows/build-firmware.yml`: manual build that leaves the four `.bin` files
+  as a download.
+
+### Changed
+
+- Seven text buffers in `farm_ui.ino`, `pokedex.ino`, `render.ino` and `screens.ino`
+  are larger: Cyrillic takes 2 bytes per letter, so Russian strings did not fit.
+
+### Known gaps
+
+- Pokémon names, gym leaders and the Wi-Fi setup page stay in English in Russian mode.
+- The nickname keyboard is still Latin only.
+
 ## [1.18] - 2026-10-27
 
 Three contributions from **ViezeVingertjes** (PRs #25, #26 and #27), merged together.
