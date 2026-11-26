@@ -155,19 +155,25 @@ button{width:100%;padding:12px;font-size:17px}small{color:#666}</style></head><b
 <script>try{document.getElementById("ptz").value=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}</script>
 </body></html>)";
 
-// respuestas de /save, en el orden de Lang (EN, ZH)
+// respuestas de /save, en el orden de Lang (EN, ZH, RU). El portal en ruso sale en ingles
+// (como PAGINA_EN), asi que sus respuestas tambien: una fila por idioma, sin huecos (un nullptr aqui
+// cuelga el envio de la respuesta).
 static const char *const MSG_CHESS[LANG_COUNT] = {
   "<meta charset=utf-8><p>A chess.com username has only letters, numbers, _ and - (3 to 25 of them). "
   "Please go back and fix it.</p>",
   "<meta charset=utf-8><p>chess.com 用户名只能有字母、数字、_ 和 -（3 到 25 个），请返回重填。</p>",
+  "<meta charset=utf-8><p>A chess.com username has only letters, numbers, _ and - (3 to 25 of them). "
+  "Please go back and fix it.</p>",
 };
 static const char *const MSG_BAD[LANG_COUNT] = {
   "<meta charset=utf-8><p>Something isn't right. Please go back and try again.</p>",
   "<meta charset=utf-8><p>填的不对，请返回重填。</p>",
+  "<meta charset=utf-8><p>Something isn't right. Please go back and try again.</p>",
 };
 static const char *const MSG_SAVED[LANG_COUNT] = {
   "<meta charset=utf-8><h2>Saved</h2><p>You can leave this hotspot now.</p>",
   "<meta charset=utf-8><h2>已保存</h2><p>可以断开这个热点了。</p>",
+  "<meta charset=utf-8><h2>Saved</h2><p>You can leave this hotspot now.</p>",
 };
 
 // regiones faciles (issue #13): la casilla sale como la tiene el juego y queda como la dejen
